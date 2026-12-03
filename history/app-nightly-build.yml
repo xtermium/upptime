@@ -1,7 +1,7 @@
 url: https://github.com/xtermium/xtermium/actions/workflows/nightly.yml/badge.svg
-status: down
+status: up
 code: 200
-responseTime: 15
-lastUpdated: 2026-12-02T17:59:36.938Z
+responseTime: 253
+lastUpdated: 2026-12-03T16:36:00.739Z
 startTime: 2026-11-08T02:35:32.193Z
 generator: Upptime <https://github.com/upptime/upptime>
