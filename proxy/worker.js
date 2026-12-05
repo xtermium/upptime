@@ -6,9 +6,10 @@
 // Upptime commits new results every 5 minutes (the run takes about a minute), so a cached answer
 // lives until shortly after the next run should have landed, then is fetched fresh.
 //
-// The Worker also starts those runs: GitHub drops nearly all of this organisation's scheduled
-// workflow events (1 to 5 Uptime runs a day against 288 asked for, measured 2026-12-05), so the cron
-// trigger here (wrangler.jsonc) sends the `uptime` repository_dispatch that uptime.yml listens for.
+// The Worker is also the organisation's timer: GitHub drops nearly all of its scheduled workflow
+// events (1 to 5 Uptime runs a day against 288 asked for, an hourly job 1 to 3 times a day, measured
+// 2026-12-05), so each cron trigger here (wrangler.jsonc) starts one workflow by workflow_dispatch
+// (JOBS below). The workflows keep their own `schedule` as the fallback.
 
 const REPO = "xtermium/upptime";
 const PAGE = "https://status.xtermium.com";
@@ -34,22 +35,35 @@ export function upstream(path, search) {
   return null;
 }
 
-/** Starts one Uptime CI run. Throws when GitHub refuses, so the failure shows in the Worker's cron events. */
-export async function dispatch(env, fetcher = fetch) {
-  if (!env.DISPATCH_TOKEN) throw new Error("DISPATCH_TOKEN is unset: no uptime run started");
-  const res = await fetcher(`https://api.github.com/repos/${REPO}/dispatches`, {
+/**
+ * The workflow each cron in wrangler.jsonc starts, on `main`. Keep the two lists in step: a cron
+ * without a job here fails its run. The nightly's `scheduled` input makes it skip the build when
+ * main has not moved, as its own schedule does (a run by hand always builds).
+ */
+export const JOBS = {
+  "*/5 * * * *": { repo: REPO, workflow: "uptime.yml" },
+  "20 * * * *": { repo: "xtermium/scoop", workflow: "excavator.yml" },
+  "30 1 * * *": { repo: "xtermium/xtermium", workflow: "nightly.yml", inputs: { scheduled: "true" } },
+};
+
+/** Starts the workflow of one cron. Throws when GitHub refuses, so the failure shows in the Worker's cron events. */
+export async function dispatch(cron, env, fetcher = fetch) {
+  const job = JOBS[cron];
+  if (!job) throw new Error(`No job for the cron "${cron}"`);
+  if (!env.DISPATCH_TOKEN) throw new Error(`DISPATCH_TOKEN is unset: ${job.workflow} not started`);
+  const res = await fetcher(`https://api.github.com/repos/${job.repo}/actions/workflows/${job.workflow}/dispatches`, {
     method: "POST",
     headers: { "user-agent": "xtermium-status-proxy", accept: "application/vnd.github+json", authorization: `Bearer ${env.DISPATCH_TOKEN}` },
-    body: JSON.stringify({ event_type: "uptime" }),
+    body: JSON.stringify({ ref: "main", ...(job.inputs && { inputs: job.inputs }) }),
   });
-  if (res.status !== 204) throw new Error(`GitHub answered ${res.status} to the uptime dispatch`);
+  if (!res.ok) throw new Error(`GitHub answered ${res.status} to starting ${job.repo} ${job.workflow}`);
 }
 
 const cors = { "access-control-allow-origin": PAGE, "access-control-allow-headers": "*", "access-control-allow-methods": "GET, OPTIONS", "access-control-max-age": "86400", vary: "origin" };
 
 export default {
-  async scheduled(_event, env) {
-    await dispatch(env);
+  async scheduled(event, env) {
+    await dispatch(event.cron, env);
   },
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });

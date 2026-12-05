@@ -1,12 +1,13 @@
 // The status page's GitHub proxy (worker.js). Deploy: `npx wrangler deploy` from this folder.
 // Secrets: `npx wrangler secret put GITHUB_TOKEN` (a fine-grained token with public-repo read only) and
-// `npx wrangler secret put DISPATCH_TOKEN` (a fine-grained token for xtermium/upptime alone, Contents:
-// read and write, which is what a repository_dispatch needs). The cron starts an Uptime CI run.
+// `npx wrangler secret put DISPATCH_TOKEN` (a fine-grained token for xtermium/upptime, xtermium/scoop and
+// xtermium/xtermium, Actions: read and write and nothing else, which is what starting a workflow needs).
+// Each cron starts one workflow: worker.js JOBS, kept in step by the test.
 {
   "name": "xtermium-status-proxy",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "routes": [{ "pattern": "status-api.xtermium.com", "custom_domain": true }],
-  "triggers": { "crons": ["*/5 * * * *"] }
+  "triggers": { "crons": ["*/5 * * * *", "20 * * * *", "30 1 * * *"] }
 }
