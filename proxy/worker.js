@@ -3,8 +3,12 @@
 // `userContentBaseUrl` here. Only the reads the page makes pass; anything else is a 404, so this
 // is no open proxy for our token.
 //
-// Upptime commits new results every 5 minutes (Actions cron */5, the run takes about a minute), so a
-// cached answer lives until shortly after the next run should have landed, then is fetched fresh.
+// Upptime commits new results every 5 minutes (the run takes about a minute), so a cached answer
+// lives until shortly after the next run should have landed, then is fetched fresh.
+//
+// The Worker also starts those runs: GitHub drops nearly all of this organisation's scheduled
+// workflow events (1 to 5 Uptime runs a day against 288 asked for, measured 2026-12-05), so the cron
+// trigger here (wrangler.jsonc) sends the `uptime` repository_dispatch that uptime.yml listens for.
 
 const REPO = "xtermium/upptime";
 const PAGE = "https://status.xtermium.com";
@@ -30,9 +34,23 @@ export function upstream(path, search) {
   return null;
 }
 
+/** Starts one Uptime CI run. Throws when GitHub refuses, so the failure shows in the Worker's cron events. */
+export async function dispatch(env, fetcher = fetch) {
+  if (!env.DISPATCH_TOKEN) throw new Error("DISPATCH_TOKEN is unset: no uptime run started");
+  const res = await fetcher(`https://api.github.com/repos/${REPO}/dispatches`, {
+    method: "POST",
+    headers: { "user-agent": "xtermium-status-proxy", accept: "application/vnd.github+json", authorization: `Bearer ${env.DISPATCH_TOKEN}` },
+    body: JSON.stringify({ event_type: "uptime" }),
+  });
+  if (res.status !== 204) throw new Error(`GitHub answered ${res.status} to the uptime dispatch`);
+}
+
 const cors = { "access-control-allow-origin": PAGE, "access-control-allow-headers": "*", "access-control-allow-methods": "GET, OPTIONS", "access-control-max-age": "86400", vary: "origin" };
 
 export default {
+  async scheduled(_event, env) {
+    await dispatch(env);
+  },
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (req.method !== "GET") return new Response("Method not allowed", { status: 405, headers: cors });
