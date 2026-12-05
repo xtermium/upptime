@@ -108,6 +108,11 @@ sites:
     slug: payments-creem
     url: https://api.creem.io/
     __dangerous__body_down_if_text_missing: '"status":"healthy"'
+  # Our checkout domain, served by Creem. A static file: opening a product page would start a
+  # checkout on every check.
+  - name: Payments · Checkout
+    slug: payments-checkout
+    url: https://pay.xtermium.com/favicon.ico
 
   - name: Website · xtermium.com
     slug: website
