@@ -78,19 +78,19 @@
     "url": "https://account.xtermium.com/healthz",
     "icon": "https://icons.duckduckgo.com/ip3/account.xtermium.com.ico",
     "slug": "sync-server",
-    "status": "degraded",
+    "status": "up",
     "uptime": "99.80%",
-    "uptimeDay": "93.99%",
-    "uptimeWeek": "99.14%",
-    "uptimeMonth": "99.80%",
+    "uptimeDay": "93.75%",
+    "uptimeWeek": "99.11%",
+    "uptimeMonth": "99.79%",
     "uptimeYear": "99.80%",
     "time": 670,
-    "timeDay": 2997,
-    "timeWeek": 1220,
+    "timeDay": 2419,
+    "timeWeek": 1171,
     "timeMonth": 710,
     "timeYear": 670,
     "dailyMinutesDown": {
-      "2026-12-08": 86
+      "2026-12-08": 90
     }
   },
   {
