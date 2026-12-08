@@ -1,7 +1,7 @@
 url: https://account.xtermium.com/healthz
-status: up
+status: degraded
 code: 200
-responseTime: 648
-lastUpdated: 2026-12-08T08:47:12.704Z
+responseTime: 8307
+lastUpdated: 2026-12-08T21:11:50.665Z
 startTime: 2026-11-08T02:35:25.472Z
 generator: Upptime <https://github.com/upptime/upptime>
