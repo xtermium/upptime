@@ -81,7 +81,7 @@ sites:
     __dangerous__body_down_if_text_missing: passing
 
   # Package managers: the workflow that keeps each one's package at the latest build (each badge
-  # reads "passing" while its latest run passed). Scoop and Homebrew carry the nightly build too.
+  # reads "passing" while its latest run passed). Scoop, Homebrew and the apt/dnf repository carry the nightly build too.
   - name: Packages · Scoop
     slug: scoop-bucket-updates
     url: https://github.com/xtermium/scoop/actions/workflows/excavator.yml/badge.svg
@@ -102,6 +102,15 @@ sites:
     slug: packages-chocolatey
     url: https://github.com/xtermium/packages/actions/workflows/choco.yml/badge.svg
     __dangerous__body_down_if_text_missing: passing
+  - name: Packages · apt and dnf
+    slug: packages-apt-dnf
+    url: https://github.com/xtermium/packages/actions/workflows/repo.yml/badge.svg
+    __dangerous__body_down_if_text_missing: passing
+  # The repository itself: its signed apt index answers, so apt, dnf and zypper can update.
+  - name: Packages · packages.xtermium.com
+    slug: packages-repository
+    url: https://packages.xtermium.com/deb/InRelease
+    __dangerous__body_down_if_text_missing: BEGIN PGP SIGNED MESSAGE
 
   # Payments (Creem, merchant of record).
   - name: Payments · Creem
