@@ -1,7 +1,7 @@
 url: https://www.githubstatus.com/api/v2/components.json
-status: up
-code: 200
-responseTime: 83
-lastUpdated: 2026-12-22T06:45:36.110Z
+status: down
+code: 405
+responseTime: 49
+lastUpdated: 2026-12-22T09:30:50.441Z
 startTime: 2026-11-08T02:35:31.809Z
 generator: Upptime <https://github.com/upptime/upptime>
