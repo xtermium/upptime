@@ -1,7 +1,7 @@
 url: https://account.xtermium.com/auth/ok
-status: down
-code: 502
-responseTime: 425
-lastUpdated: 2026-12-27T11:35:48.190Z
+status: up
+code: 200
+responseTime: 521
+lastUpdated: 2026-12-27T11:40:34.746Z
 startTime: 2026-11-08T02:35:27.621Z
 generator: Upptime <https://github.com/upptime/upptime>
