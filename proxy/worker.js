@@ -35,6 +35,8 @@ export function upstream(path, search) {
   return null;
 }
 
+const NIGHTLY = { repo: "xtermium/xtermium", workflow: "nightly.yml", inputs: { scheduled: "true" } };
+
 /**
  * The workflow each cron in wrangler.jsonc starts, on `main`. Keep the two lists in step: a cron
  * without a job here fails its run. The nightly's `scheduled` input makes it skip the build when
@@ -43,7 +45,11 @@ export function upstream(path, search) {
 export const JOBS = {
   "*/5 * * * *": { repo: REPO, workflow: "uptime.yml" },
   "20 * * * *": { repo: "xtermium/scoop", workflow: "excavator.yml" },
-  "30 1 * * *": { repo: "xtermium/xtermium", workflow: "nightly.yml", inputs: { scheduled: "true" } },
+  "30 1 * * *": NIGHTLY,
+  // Twice more: GitHub often has no Mac free, and one two hours later. A run ends in seconds when the
+  // night's build is out for every system.
+  "30 3 * * *": NIGHTLY,
+  "30 5 * * *": NIGHTLY,
 };
 
 /** Starts the workflow of one cron. Throws when GitHub refuses, so the failure shows in the Worker's cron events. */
