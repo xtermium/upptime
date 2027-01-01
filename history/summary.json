@@ -13,7 +13,7 @@
     "time": 599,
     "timeDay": 617,
     "timeWeek": 568,
-    "timeMonth": 578,
+    "timeMonth": 577,
     "timeYear": 599,
     "dailyMinutesDown": {
       "2026-12-08": 90,
@@ -52,7 +52,7 @@
     "time": 156,
     "timeDay": 125,
     "timeWeek": 145,
-    "timeMonth": 133,
+    "timeMonth": 134,
     "timeYear": 156,
     "dailyMinutesDown": {}
   },
@@ -88,7 +88,7 @@
     "time": 2006,
     "timeDay": 560,
     "timeWeek": 537,
-    "timeMonth": 3155,
+    "timeMonth": 3219,
     "timeYear": 2006,
     "dailyMinutesDown": {
       "2026-12-08": 90,
@@ -109,7 +109,7 @@
     "time": 436,
     "timeDay": 478,
     "timeWeek": 417,
-    "timeMonth": 420,
+    "timeMonth": 417,
     "timeYear": 436,
     "dailyMinutesDown": {
       "2026-12-08": 86
@@ -129,7 +129,7 @@
     "time": 472,
     "timeDay": 474,
     "timeWeek": 486,
-    "timeMonth": 499,
+    "timeMonth": 498,
     "timeYear": 472,
     "dailyMinutesDown": {
       "2026-12-08": 86
@@ -149,7 +149,7 @@
     "time": 683,
     "timeDay": 651,
     "timeWeek": 662,
-    "timeMonth": 671,
+    "timeMonth": 673,
     "timeYear": 683,
     "dailyMinutesDown": {
       "2026-12-08": 81
@@ -169,7 +169,7 @@
     "time": 432,
     "timeDay": 233,
     "timeWeek": 474,
-    "timeMonth": 459,
+    "timeMonth": 456,
     "timeYear": 432,
     "dailyMinutesDown": {
       "2026-12-08": 81
@@ -181,11 +181,11 @@
     "icon": "https://icons.duckduckgo.com/ip3/www.githubstatus.com.ico",
     "slug": "git-hub-actions",
     "status": "up",
-    "uptime": "96.91%",
+    "uptime": "96.92%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "95.19%",
     "uptimeMonth": "95.69%",
-    "uptimeYear": "96.91%",
+    "uptimeYear": "96.92%",
     "time": 122,
     "timeDay": 96,
     "timeWeek": 89,
@@ -209,15 +209,15 @@
     "icon": "https://icons.duckduckgo.com/ip3/github.com.ico",
     "slug": "app-nightly-build",
     "status": "up",
-    "uptime": "91.63%",
+    "uptime": "91.64%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "65.86%",
     "uptimeMonth": "85.04%",
-    "uptimeYear": "91.63%",
+    "uptimeYear": "91.64%",
     "time": 314,
     "timeDay": 256,
     "timeWeek": 198,
-    "timeMonth": 340,
+    "timeMonth": 341,
     "timeYear": 314,
     "dailyMinutesDown": {
       "2026-12-03": 996,
@@ -245,7 +245,7 @@
     "time": 372,
     "timeDay": 309,
     "timeWeek": 258,
-    "timeMonth": 468,
+    "timeMonth": 472,
     "timeYear": 372,
     "dailyMinutesDown": {}
   },
@@ -263,7 +263,7 @@
     "time": 299,
     "timeDay": 211,
     "timeWeek": 227,
-    "timeMonth": 334,
+    "timeMonth": 339,
     "timeYear": 299,
     "dailyMinutesDown": {
       "2026-11-11": 325,
@@ -279,12 +279,12 @@
     "uptime": "98.77%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.17%",
+    "uptimeMonth": "99.43%",
     "uptimeYear": "98.77%",
     "time": 342,
     "timeDay": 438,
     "timeWeek": 269,
-    "timeMonth": 409,
+    "timeMonth": 419,
     "timeYear": 342,
     "dailyMinutesDown": {
       "2026-12-01": 961
@@ -304,7 +304,7 @@
     "time": 360,
     "timeDay": 224,
     "timeWeek": 259,
-    "timeMonth": 426,
+    "timeMonth": 429,
     "timeYear": 360,
     "dailyMinutesDown": {
       "2026-12-18": 5
@@ -324,7 +324,7 @@
     "time": 369,
     "timeDay": 222,
     "timeWeek": 254,
-    "timeMonth": 441,
+    "timeMonth": 447,
     "timeYear": 369,
     "dailyMinutesDown": {
       "2026-11-19": 800,
@@ -337,15 +337,15 @@
     "icon": "https://icons.duckduckgo.com/ip3/github.com.ico",
     "slug": "packages-winget",
     "status": "up",
-    "uptime": "68.96%",
+    "uptime": "69.01%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
-    "uptimeYear": "68.96%",
+    "uptimeYear": "69.01%",
     "time": 302,
     "timeDay": 243,
     "timeWeek": 255,
-    "timeMonth": 407,
+    "timeMonth": 412,
     "timeYear": 302,
     "dailyMinutesDown": {
       "2026-12-01": 40,
@@ -381,7 +381,7 @@
     "time": 357,
     "timeDay": 258,
     "timeWeek": 246,
-    "timeMonth": 432,
+    "timeMonth": 437,
     "timeYear": 357,
     "dailyMinutesDown": {
       "2026-11-15": 143,
@@ -394,23 +394,23 @@
     "url": "https://github.com/xtermium/packages/actions/workflows/repo.yml/badge.svg",
     "icon": "https://icons.duckduckgo.com/ip3/github.com.ico",
     "slug": "packages-apt-dnf",
-    "status": "down",
-    "uptime": "95.09%",
-    "uptimeDay": "99.98%",
-    "uptimeWeek": "89.83%",
-    "uptimeMonth": "95.09%",
-    "uptimeYear": "95.09%",
-    "time": 186,
-    "timeDay": 131,
-    "timeWeek": 165,
-    "timeMonth": 186,
-    "timeYear": 186,
+    "status": "up",
+    "uptime": "94.57%",
+    "uptimeDay": "92.03%",
+    "uptimeWeek": "88.69%",
+    "uptimeMonth": "94.57%",
+    "uptimeYear": "94.57%",
+    "time": 188,
+    "timeDay": 167,
+    "timeWeek": 170,
+    "timeMonth": 188,
+    "timeYear": 188,
     "dailyMinutesDown": {
       "2026-12-27": 451,
       "2026-12-26": 204,
       "2026-12-29": 316,
       "2026-12-28": 54,
-      "2027-01-01": 0
+      "2027-01-01": 115
     }
   },
   {
@@ -445,7 +445,7 @@
     "time": 473,
     "timeDay": 582,
     "timeWeek": 603,
-    "timeMonth": 472,
+    "timeMonth": 469,
     "timeYear": 473,
     "dailyMinutesDown": {}
   },
@@ -483,7 +483,7 @@
     "time": 137,
     "timeDay": 117,
     "timeWeek": 121,
-    "timeMonth": 134,
+    "timeMonth": 135,
     "timeYear": 137,
     "dailyMinutesDown": {}
   }
